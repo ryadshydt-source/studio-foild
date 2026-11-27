@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الرؤية | Studio Folio — معرض صور وتصوير بصري</title>
+
+    <!-- خطوط عربية وإنجليزية تحريرية أنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        sans: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        creamBg: '#F5EFE6',
+                        creamSurface: '#FAF6F0',
+                        creamCard: '#FFFDF9',
+                        darkEditorialBg: '#13110F',
+                        darkEditorialSurface: '#1C1916',
+                        darkEditorialCard: '#231F1B',
+                        inkLight: '#1B1917',
+                        mutedLight: '#5C554E',
+                        inkDark: '#F4EFE8',
+                        mutedDark: '#A9A096',
+                        terracotta: '#B85D3B',
+                        terracottaLight: '#D47652',
+                    },
+                    boxShadow: {
+                        'editorial': '0 14px 34px -12px rgba(27, 25, 23, 0.09)',
+                        'editorial-hover': '0 24px 48px -14px rgba(27, 25, 23, 0.18)',
+                        'dark-editorial': '0 18px 40px -14px rgba(0, 0, 0, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* زوايا الإطار التحريرية المستوحاة من Studio Folio */
+        .folio-bracket {
+            position: relative;
+        }
+        .folio-bracket::before,
+        .folio-bracket::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: currentColor;
+            opacity: 0.55;
+            transition: all 0.25s ease;
+            pointer-events: none;
+        }
+        .folio-bracket::before {
+            top: 0;
+            inset-inline-start: 0;
+            border-top-width: 1.5px;
+            border-inline-start-width: 1.5px;
+        }
+        .folio-bracket::after {
+            bottom: 0;
+            inset-inline-end: 0;
+            border-bottom-width: 1.5px;
+            border-inline-end-width: 1.5px;
+        }
+        .folio-bracket:hover::before,
+        .folio-bracket:hover::after {
+            width: 12px;
+            height: 12px;
+            opacity: 1;
+        }
+
+        /* تأثيرات بطاقة الصورة عند المرور بالماوس */
+        .gallery-card .photo-img {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+        }
+        .gallery-card:hover .photo-img {
+            transform: scale(1.055);
+        }
+
+        .gallery-card .corner-frame {
+            transition: all 0.35s ease;
+        }
+        .gallery-card:hover .corner-frame {
+            inset: 10px;
+            opacity: 1;
+        }
+
+        .gallery-card .hover-actions {
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-card:hover .hover-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(184, 93, 59, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B85D3B;
+        }
+    </style>
+</head>
+<body class="bg-creamBg text-inkLight dark:bg-darkEditorialBg dark:text-inkDark antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Top Navigation Bar) ==================== -->
+    <header id="topHeader" class="sticky top-0 z-40 w-full bg-creamBg/92 dark:bg-darkEditorialBg/92 backdrop-blur-md border-b border-inkLight/10 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- شعار الاستوديو مع أقواس الزوايا التحريرية -->
+                <a href="#hero" class="folio-bracket px-3 py-1.5 flex items-center gap-3 group">
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-inkLight dark:text-inkDark">
+                        استوديو الرؤية
+                    </span>
+                    <span dir="ltr" class="hidden sm:inline-block text-xs font-bold px-2 py-0.5 rounded bg-inkLight/8 dark:bg-white/10 text-terracotta dark:text-terracottaLight">
+                        Studio Folio
+                    </span>
+                </a>
+
+                <!-- روابط التنقل للشاشات المتوسطة والكبيرة -->
+                <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold">
+                    <a href="#gallery" class="text-inkLight dark:text-inkDark hover:text-terracotta dark:hover:text-terracottaLight transition-colors py-1">
+                        معرض الصور
+                    </a>
+                    <a href="#gallery" onclick="filterByCategory('portrait')" class="text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors py-1">
+                        التصوير الفوتوغرافي
+                    </a>
+                    <a href="#videography" class="text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors py-1">
+                        الفيديو والمونتاج
+                    </a>
+                    <a href="#about" class="text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark transition-colors py-1">
+                        عن الاستوديو
+                    </a>
+                </nav>
+
+                <!-- أزرار التحكم: تبديل الوضع الليلي/النهاري وقائمة الجوال -->
+                <div class="flex items-center gap-2.5">
+                    <button id="themeToggleBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري"
+                            class="folio-bracket px-3.5 py-2 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-inkLight dark:text-inkDark hover:border-terracotta text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xs transition-all">
+                        <i id="themeIcon" class="fa-solid fa-moon text-terracotta dark:text-terracottaLight"></i>
+                        <span id="themeLabel" class="hidden sm:inline">الوضع الليلي</span>
+                    </button>
+
+                    <button id="mobileMenuBtn" type="button" aria-label="فتح قائمة التنقل"
+                            class="md:hidden w-10 h-10 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-inkLight dark:text-inkDark flex items-center justify-center transition-colors">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobileDrawer" class="hidden md:hidden bg-creamSurface dark:bg-darkEditorialSurface border-b border-inkLight/10 dark:border-white/10 px-5 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#gallery" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-bold text-inkLight dark:text-inkDark hover:bg-inkLight/5 dark:hover:bg-white/5">
+                معرض الصور
+            </a>
+            <a href="#gallery" onclick="filterByCategory('portrait')" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-bold text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark">
+                التصوير الفوتوغرافي
+            </a>
+            <a href="#videography" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-bold text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark">
+                الفيديو والمونتاج
+            </a>
+            <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-bold text-mutedLight dark:text-mutedDark hover:text-inkLight dark:hover:text-inkDark">
+                عن الاستوديو
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. الصفحة الرئيسية / القسم الافتتاحي (Hero Section) ==================== -->
+    <section id="hero" class="pt-12 pb-14 lg:pt-20 lg:pb-16 border-b border-inkLight/8 dark:border-white/8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+
+                <!-- العنوان الرئيسي والنص الشعري التحريري -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-creamCard dark:bg-darkEditorialCard border border-inkLight/10 dark:border-white/10 text-xs font-extrabold text-terracotta dark:text-terracottaLight">
+                        <span class="w-2 h-2 rounded-full bg-terracotta dark:bg-terracottaLight"></span>
+                        <span>مجموعة مختارة من اللقطات البصرية والتكوينات الضوئية</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-inkLight dark:text-inkDark leading-[1.15]">
+                        حين يهمس <span class="text-terracotta dark:text-terracottaLight">الضوء</span> بالتفاصيل، وتبقى اللحظة حاضرة في الإطار
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-mutedLight dark:text-mutedDark leading-relaxed max-w-2xl">
+                        نلتقط هدوء الخطوط المعمارية، صفاء الأفق البحري، ودفء الظلال اليومية بعين تحريرية تمنح كل صورة حكاية هادئة وملمساً بصرياً لا يُنسى.
+                    </p>
+
+                    <!-- أزرار الدعوة السريعة -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                        <a href="#gallery" class="px-6 py-3.5 rounded-xl bg-inkLight dark:bg-terracotta text-white font-extrabold text-sm hover:opacity-92 transition-all inline-flex items-center gap-2 shadow-sm">
+                            <span>استكشف المعرض</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#filterBarAnchor" class="px-6 py-3.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/15 dark:border-white/15 hover:border-terracotta font-bold text-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-terracotta dark:text-terracottaLight"></i>
+                            <span>تصفية الصور والبحث</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- عدادات حية لإجمالي الصور المنتقاة والتصنيفات النشطة -->
+                <div class="lg:col-span-4">
+                    <div class="grid grid-cols-2 gap-4 bg-creamCard dark:bg-darkEditorialCard p-5 rounded-3xl border border-inkLight/10 dark:border-white/10 shadow-editorial">
+                        <div class="p-3 rounded-2xl bg-creamBg dark:bg-darkEditorialBg border border-inkLight/6 dark:border-white/6">
+                            <span class="block text-xs font-bold text-mutedLight dark:text-mutedDark mb-1">إجمالي الصور المنتقاة</span>
+                            <span id="heroTotalFrames" class="text-3xl font-black text-inkLight dark:text-inkDark">08</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-creamBg dark:bg-darkEditorialBg border border-inkLight/6 dark:border-white/6">
+                            <span class="block text-xs font-bold text-mutedLight dark:text-mutedDark mb-1">التصنيفات النشطة</span>
+                            <span id="heroActiveCategories" class="text-3xl font-black text-terracotta dark:text-terracottaLight">04</span>
+                        </div>
+                        <div class="col-span-2 pt-1 flex items-center justify-between text-xs font-bold text-mutedLight dark:text-mutedDark px-1">
+                            <span>المعروض حالياً: <strong id="heroShowingCount" class="text-inkLight dark:text-inkDark">8</strong> صور</span>
+                            <span>المفضلة: <strong id="heroFavCount" class="text-terracotta dark:text-terracottaLight">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. شريط البحث والفلاتر وتصنيفات الصور ==================== -->
+    <section id="filterBarAnchor" class="py-8 bg-creamSurface/90 dark:bg-darkEditorialSurface/90 border-b border-inkLight/10 dark:border-white/10 sticky top-20 z-30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+
+            <!-- الصف العلوي: شريط البحث + الفرز + المفضلة + شارة عدد الفلاتر النشطة -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+
+                <!-- حقل البحث الفوري مع زر المسح -->
+                <div class="relative flex-1 max-w-xl">
+                    <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-4 text-mutedLight dark:text-mutedDark text-sm pointer-events-none"></i>
+                    <input id="gallerySearchInput" type="text"
+                           placeholder="ابحث بالعنوان، الوصف، الموقع، الكاميرا، العدسة، أو الوسوم..."
+                           class="w-full pr-11 pl-10 py-3 rounded-2xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-sm font-semibold text-inkLight dark:text-inkDark placeholder-mutedLight/75 dark:placeholder-mutedDark/75 focus:outline-none focus:border-terracotta transition-all">
+                    <button id="clearSearchBtn" type="button" aria-label="مسح البحث"
+                            class="hidden absolute top-1/2 -translate-y-1/2 left-3 w-7 h-7 rounded-full bg-inkLight/8 dark:bg-white/10 text-mutedLight dark:text-mutedDark hover:text-terracotta flex items-center justify-center text-xs transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- أدوات الفرز، المفضلة، والاتجاه -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- ترتيب الصور -->
+                    <select id="sortSelect" aria-label="ترتيب الصور"
+                            class="px-3.5 py-2.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-xs sm:text-sm font-bold text-inkLight dark:text-inkDark focus:outline-none focus:border-terracotta">
+                        <option value="featured">الترتيب: المختارة أولاً</option>
+                        <option value="newest">الأحدث تاريخاً</option>
+                        <option value="title">أبجدياً حسب العنوان</option>
+                    </select>
+
+                    <!-- فلتر الاتجاه البصري -->
+                    <select id="orientationSelect" aria-label="فلترة حسب الإطار"
+                            class="px-3.5 py-2.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-xs sm:text-sm font-bold text-inkLight dark:text-inkDark focus:outline-none focus:border-terracotta">
+                        <option value="all">كل الإطارات</option>
+                        <option value="portrait">إطار عمودي</option>
+                        <option value="landscape">إطار أفقي</option>
+                    </select>
+
+                    <!-- زر المفضلة -->
+                    <button id="favoritesFilterBtn" type="button"
+                            class="px-4 py-2.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-xs sm:text-sm font-extrabold text-inkLight dark:text-inkDark hover:border-terracotta transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-heart text-terracotta dark:text-terracottaLight"></i>
+                        <span>المفضلة</span>
+                        <span id="favBadgeCount" class="px-1.5 py-0.5 rounded-full bg-inkLight/8 dark:bg-white/10 text-[11px]">0</span>
+                    </button>
+
+                    <!-- شارة عدد الفلاتر النشطة + زر إعادة الضبط -->
+                    <div id="activeFilterBadgeWrap" class="hidden items-center gap-2">
+                        <span class="px-3 py-2 rounded-xl bg-terracotta/15 text-terracotta dark:text-terracottaLight text-xs font-black">
+                            فلاتر نشطة: <span id="activeFilterCount">0</span>
+                        </span>
+                        <button id="resetAllFiltersBtn" type="button"
+                                class="px-3 py-2 rounded-xl bg-inkLight/8 dark:bg-white/10 hover:bg-terracotta hover:text-white text-xs font-bold transition-colors">
+                            إعادة ضبط
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصف السفلي: شريط تصنيفات الصور -->
+            <div id="categoryTabsBar" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button type="button" data-cat="all" class="cat-tab active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-inkLight dark:bg-terracotta text-white transition-all">
+                    الكل
+                </button>
+                <button type="button" data-cat="architecture" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/10 dark:border-white/10 hover:border-terracotta transition-all">
+                    عمارة وضوء
+                </button>
+                <button type="button" data-cat="nature" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/10 dark:border-white/10 hover:border-terracotta transition-all">
+                    طبيعة وسواحل
+                </button>
+                <button type="button" data-cat="portrait" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/10 dark:border-white/10 hover:border-terracotta transition-all">
+                    بورتريه وتفاصيل
+                </button>
+                <button type="button" data-cat="night" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/10 dark:border-white/10 hover:border-terracotta transition-all">
+                    ليل وحركة
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4. معرض الصور التفاعلي بتأثيرات Hover وتوزيع تحريري غير متماثل ==================== -->
+    <main id="gallery" class="py-14 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- شبكة الصور التحريرية غير المتماثلة -->
+            <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-7 gap-y-11 items-start">
+                <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+            </div>
+
+            <!-- حالة عدم وجود نتائج -->
+            <div id="emptyStateBox" class="hidden text-center py-20 px-6 bg-creamCard dark:bg-darkEditorialCard rounded-3xl border border-inkLight/10 dark:border-white/10 max-w-xl mx-auto my-8 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-terracotta/12 text-terracotta dark:text-terracottaLight flex items-center justify-center text-2xl mx-auto">
+                    <i class="fa-solid fa-camera-retro"></i>
+                </div>
+                <h3 class="text-xl font-black text-inkLight dark:text-inkDark">لا توجد صور مطابقة لمعايير البحث الحالية</h3>
+                <p class="text-sm text-mutedLight dark:text-mutedDark">جرّب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً أو أعد ضبط الفلاتر.</p>
+                <button id="emptyResetBtn" type="button" class="px-6 py-2.5 rounded-xl bg-terracotta text-white font-extrabold text-sm hover:opacity-90 transition-opacity">
+                    عرض جميع الصور
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==================== قسم الفيديو والمونتاج وعن الاستوديو ==================== -->
+    <section id="videography" class="py-14 lg:py-16 bg-creamSurface dark:bg-darkEditorialSurface border-t border-inkLight/8 dark:border-white/8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-terracotta dark:text-terracottaLight">الفيديو والمونتاج البصري</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-inkLight dark:text-inkDark">سرد بصري متحرك يكمل هدوء الصورة الثابتة</h2>
+                <p class="text-sm sm:text-base text-mutedLight dark:text-mutedDark leading-relaxed">
+                    ننتج أفلاماً قصيرة وتغطيات بصرية تعتمد على الإيقاع الهادئ، وتصحيح الألوان الدافئ، والصوت المحيطي الأصيل للمعارض، العلامات التجارية، والقصص الثقافية.
+                </p>
+            </div>
+            <div id="about" class="lg:col-span-5 bg-creamCard dark:bg-darkEditorialCard p-6 rounded-3xl border border-inkLight/10 dark:border-white/10 shadow-editorial space-y-2.5">
+                <h3 class="text-lg font-black text-inkLight dark:text-inkDark">عن استوديو الرؤية</h3>
+                <p class="text-xs sm:text-sm text-mutedLight dark:text-mutedDark leading-relaxed">
+                    مساحة مستقلة للتصوير الفوتوغرافي التحريري والإخراج البصري، تجمع بين البساطة المعمارية ودفء الورق الكريمي في عرض الأعمال.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== تذييل الصفحة ==================== -->
+    <footer class="py-8 border-t border-inkLight/10 dark:border-white/10 text-xs sm:text-sm text-mutedLight dark:text-mutedDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-bold text-inkLight dark:text-inkDark">استوديو الرؤية • Studio Folio</span>
+            <span>جميع الحقوق محفوظة © 2026</span>
+        </div>
+    </footer>
+
+    <!-- ==================== 5. نافذة عرض الصور الكبيرة (Lightbox Modal) ==================== -->
+    <div id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div id="lightboxBackdrop" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+
+        <div class="relative w-full max-w-6xl bg-creamCard dark:bg-darkEditorialCard rounded-3xl border border-inkLight/15 dark:border-white/15 shadow-2xl overflow-hidden z-10 max-h-[94vh] flex flex-col lg:grid lg:grid-cols-12">
+
+            <!-- منطقة الصورة الكبيرة وأزرار التنقل -->
+            <div class="lg:col-span-8 bg-[#12100E] relative flex items-center justify-center min-h-[280px] sm:min-h-[420px] lg:min-h-[560px] overflow-hidden select-none">
+                <img id="lbImage" src="" alt=""
+                     class="max-h-[65vh] lg:max-h-[86vh] w-full object-contain transition-transform duration-300 cursor-zoom-in">
+
+                <!-- زر الصورة السابقة -->
+                <button id="lbPrevBtn" type="button" aria-label="الصورة السابقة"
+                        class="absolute top-1/2 -translate-y-1/2 right-3 sm:right-4 w-11 h-11 rounded-full bg-black/60 hover:bg-terracotta text-white flex items-center justify-center backdrop-blur-xs transition-all">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- زر الصورة التالية -->
+                <button id="lbNextBtn" type="button" aria-label="الصورة التالية"
+                        class="absolute top-1/2 -translate-y-1/2 left-3 sm:left-4 w-11 h-11 rounded-full bg-black/60 hover:bg-terracotta text-white flex items-center justify-center backdrop-blur-xs transition-all">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- شريط أدوات الصورة: تكبير/تصغير وعداد الصور -->
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+                    <span id="lbCounter" dir="ltr" class="px-3 py-1 rounded-full bg-black/65 text-white text-xs font-bold backdrop-blur-xs">
+                        1 / 8
+                    </span>
+                    <button id="lbZoomBtn" type="button"
+                            class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-terracotta text-white text-xs font-bold backdrop-blur-xs transition-colors flex items-center gap-1.5">
+                        <i id="lbZoomIcon" class="fa-solid fa-magnifying-glass-plus"></i>
+                        <span id="lbZoomLabel">تكبير</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- لوحة التفاصيل ومعلومات EXIF والمفضلة -->
+            <div class="lg:col-span-4 p-5 sm:p-7 overflow-y-auto flex flex-col justify-between space-y-6 bg-creamCard dark:bg-darkEditorialCard">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="lbCategoryBadge" class="px-3 py-1 rounded-xl bg-terracotta/12 text-terracotta dark:text-terracottaLight text-xs font-extrabold">
+                            تصنيف
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button id="lbFavBtn" type="button" aria-label="إضافة إلى المفضلة"
+                                    class="w-10 h-10 rounded-xl bg-creamBg dark:bg-darkEditorialBg border border-inkLight/12 dark:border-white/12 flex items-center justify-center text-inkLight dark:text-inkDark hover:border-terracotta transition-colors">
+                                <i id="lbFavIcon" class="fa-regular fa-heart text-base"></i>
+                            </button>
+                            <button id="lbCloseBtn" type="button" aria-label="إغلاق النافذة"
+                                    class="w-10 h-10 rounded-xl bg-inkLight/8 dark:bg-white/10 hover:bg-terracotta hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-xmark text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h3 id="lbTitle" class="text-2xl font-black text-inkLight dark:text-inkDark leading-snug"></h3>
+                    <p id="lbDesc" class="text-sm text-mutedLight dark:text-mutedDark leading-relaxed"></p>
+
+                    <!-- بيانات الكاميرا و EXIF والموقع -->
+                    <div class="bg-creamBg dark:bg-darkEditorialBg rounded-2xl p-4 border border-inkLight/8 dark:border-white/8 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-mutedLight dark:text-mutedDark font-bold">الموقع:</span>
+                            <span id="lbLocation" class="font-extrabold text-inkLight dark:text-inkDark"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-mutedLight dark:text-mutedDark font-bold">الكاميرا:</span>
+                            <span id="lbCamera" dir="ltr" class="font-bold text-inkLight dark:text-inkDark"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-mutedLight dark:text-mutedDark font-bold">العدسة:</span>
+                            <span id="lbLens" dir="ltr" class="font-bold text-inkLight dark:text-inkDark"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-mutedLight dark:text-mutedDark font-bold">الإعدادات:</span>
+                            <span id="lbSettings" dir="ltr" class="font-extrabold text-terracotta dark:text-terracottaLight"></span>
+                        </div>
+                    </div>
+
+                    <!-- الوسوم -->
+                    <div id="lbTags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="pt-4 border-t border-inkLight/10 dark:border-white/10 flex items-center justify-between text-xs text-mutedLight dark:text-mutedDark">
+                    <span>التنقل بالكيبورد: ← → و Esc</span>
+                    <span id="lbDate"></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي ==================== -->
+    <script>
+        const fallbackPhotoSvg = (title) =>
+            `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%233A322C"/><stop offset="100%" stop-color="%23B85D3B"/></linearGradient></defs><rect width="900" height="650" fill="url(%23g)"/><text x="50%" y="50%" fill="%23FAF6F0" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${encodeURIComponent(title)}</text></svg>`;
+
+        // بيانات 8 صور تحريرية موزعة على 4 تصنيفات أساسية
+        const photosData = [
+            {
+                id: "p1",
+                title: "هندسة هادئة",
+                category: "architecture",
+                categoryLabel: "عمارة وضوء",
+                orientation: "portrait",
+                spanClass: "lg:col-span-4",
+                aspectClass: "aspect-[3/4]",
+                featuredOrder: 1,
+                date: "2026-10-18",
+                location: "عمان، الأردن",
+                desc: "دراسة للخطوط المعمارية وتوازن الظلال والضوء الطبيعي عبر ممر خرساني منحني يطل على الأشجار.",
+                camera: "Fujifilm X-T5",
+                lens: "XF 23mm f/1.4 R LM WR",
+                settings: "f/2.8 • 1/320s • ISO 250",
+                tags: ["عمارة", "ضوء طبيعي", "خطوط", "هدوء"],
+                image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: "p2",
+                title: "سكون الساحل",
+                category: "nature",
+                categoryLabel: "طبيعة وسواحل",
+                orientation: "landscape",
+                spanClass: "lg:col-span-8",
+                aspectClass: "aspect-[16/10]",
+                featuredOrder: 2,
+                date: "2026-10-12",
+                location: "ساحل المتوسط",
+                desc: "استكشاف هادئ لملمس الكثبان الساحلية والأعشاب البحرية تحت أفق واسع وصفاء لوني ناعم.",
+                camera: "Canon EOS R6 II",
+                lens: "RF 24-70mm f/2.8L IS USM",
+                settings: "f/7.1 • 1/640s • ISO 160",
+                tags: ["ساحل", "أفق", "طبيعة", "كثبان"],
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=85"
+            },
+            {
+                id: "p3",
+                title: "إرث حديث",
+                category: "portrait",
+                categoryLabel: "بورتريه وتفاصيل",
+                orientation: "portrait",
+                spanClass: "lg:col-span-5",
+                aspectClass: "aspect-[4/5]",
+                featuredOrder: 3,
+                date: "2026-09-29",
+                location: "استوديو الرؤية",
+                desc: "سلسلة تحريرية تبرز حرفة الخشب الطبيعي والدفء الداخلي بتكوينات هادئة وإضاءة نافذة ناعمة.",
+                camera: "Sony A7CR",
+                lens: "FE 35mm f/1.4 GM",
+                settings: "f/2.0 • 1/160s • ISO 400",
+                tags: ["تفاصيل", "خشب", "داخلي", "إضاءة ناعمة"],
+                image: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: "p4",
+                title: "صيف بعيد",
+                category: "nature",
+                categoryLabel: "طبيعة وسواحل",
+                orientation: "landscape",
+                spanClass: "lg:col-span-7",
+                aspectClass: "aspect-[16/10.5]",
+                featuredOrder: 4,
+                date: "2026-09-14",
+                location: "البحيرة الخضراء",
+                desc: "لقطة مستوحاة من الألوان الدافئة والهواء الطلق وانعكاس الأشجار على سطح الماء الهادئ.",
+                camera: "Nikon Z8",
+                lens: "NIKKOR Z 24-120mm f/4 S",
+                settings: "f/8.0 • 1/500s • ISO 125",
+                tags: ["بحيرة", "صيف", "أشجار", "انعكاس"],
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1100&q=85"
+            },
+            {
+                id: "p5",
+                title: "ضوء عابر",
+                category: "night",
+                categoryLabel: "ليل وحركة",
+                orientation: "landscape",
+                spanClass: "lg:col-span-6",
+                aspectClass: "aspect-[16/10]",
+                featuredOrder: 5,
+                date: "2026-08-27",
+                location: "وسط المدينة ليلاً",
+                desc: "مسارات الضوء الليلية وحركة المدينة بعد الغروب في تباين لوني حيوي بين الدفء والظلال.",
+                camera: "Sony A7 IV",
+                lens: "FE 24mm f/1.4 GM",
+                settings: "f/5.6 • 2.5s • ISO 100",
+                tags: ["ليل", "حركة", "أضواء", "مدينة"],
+                image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                id: "p6",
+                title: "نسيج الشمال",
+                category: "nature",
+                categoryLabel: "طبيعة وسواحل",
+                orientation: "landscape",
+                spanClass: "lg:col-span-6",
+                aspectClass: "aspect-[16/10]",
+                featuredOrder: 6,
+                date: "2026-08-11",
+                location: "الصخور الشمالية",
+                desc: "تفاصيل الصخور الداكنة والمياه الباردة في تكوين طبيعي يبرز ملمس الحجر وانسياب الموج.",
+                camera: "Fujifilm GFX 100S",
+                lens: "GF 45mm f/2.8 R WR",
+                settings: "f/9.0 • 1/250s • ISO 200",
+                tags: ["صخور", "ملمس", "طبيعة", "شمال"],
+                image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                id: "p7",
+                title: "همسة الظل",
+                category: "portrait",
+                categoryLabel: "بورتريه وتفاصيل",
+                orientation: "portrait",
+                spanClass: "lg:col-span-5",
+                aspectClass: "aspect-[4/4.6]",
+                featuredOrder: 7,
+                date: "2026-07-22",
+                location: "الاستوديو الرئيسي",
+                desc: "تكوين بورتريه شاعري يعتمد على الإضاءة الجانبية الناعمة وحركة الجسد الانسيابية.",
+                camera: "Canon EOS R5",
+                lens: "RF 50mm f/1.2L USM",
+                settings: "f/1.8 • 1/200s • ISO 320",
+                tags: ["بورتريه", "ظل", "تكوين", "استوديو"],
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: "p8",
+                title: "ما بعد المطر",
+                category: "architecture",
+                categoryLabel: "عمارة وضوء",
+                orientation: "portrait",
+                spanClass: "lg:col-span-7",
+                aspectClass: "aspect-[16/11]",
+                featuredOrder: 8,
+                date: "2026-07-05",
+                location: "الأفق الحضري",
+                desc: "سحب ما بعد المطر تتقاطع مع البنية العمرانية في مشهد تأملي يجمع بين ثقل الغيوم ولمعان السماء.",
+                camera: "Nikon Z7 II",
+                lens: "NIKKOR Z 14-30mm f/4 S",
+                settings: "f/6.3 • 1/400s • ISO 160",
+                tags: ["مطر", "غيوم", "عمارة", "سماء"],
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=85"
+            }
+        ];
+
+        // حالة التطبيق والمفضلة المحفوظة في localStorage
+        let favorites = JSON.parse(localStorage.getItem("studio_folio_favorites_v1") || "[]");
+        let activeCategory = "all";
+        let searchQuery = "";
+        let sortBy = "featured";
+        let orientationFilter = "all";
+        let onlyFavorites = false;
+        let currentFilteredPhotos = [];
+        let lightboxIndex = 0;
+        let isZoomed = false;
+
+        function saveFavorites() {
+            localStorage.setItem("studio_folio_favorites_v1", JSON.stringify(favorites));
+        }
+
+        function toggleFavorite(photoId) {
+            const idx = favorites.indexOf(photoId);
+            if (idx === -1) {
+                favorites.push(photoId);
+            } else {
+                favorites.splice(idx, 1);
+            }
+            saveFavorites();
+            renderGallery();
+            syncLightboxFavoriteBtn();
+            if (document.getElementById("lightboxModal").classList.contains("flex")) {
+                updateCounters();
+            }
+        }
+
+        function filterByCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll(".cat-tab").forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.classList.toggle("active", isActive);
+                if (isActive) {
+                    btn.className = "cat-tab active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-inkLight dark:bg-terracotta text-white transition-all";
+                } else {
+                    btn.className = "cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-creamCard dark:bg-darkEditorialCard text-inkLight dark:text-inkDark border border-inkLight/10 dark:border-white/10 hover:border-terracotta transition-all";
+                }
+            });
+            renderGallery();
+        }
+
+        function getFilteredAndSortedPhotos() {
+            const q = searchQuery.trim().toLowerCase();
+
+            let list = photosData.filter(photo => {
+                if (activeCategory !== "all" && photo.category !== activeCategory) return false;
+                if (orientationFilter !== "all" && photo.orientation !== orientationFilter) return false;
+                if (onlyFavorites && !favorites.includes(photo.id)) return false;
+
+                if (q) {
+                    const haystack = [
+                        photo.title,
+                        photo.categoryLabel,
+                        photo.location,
+                        photo.desc,
+                        photo.camera,
+                        photo.lens,
+                        photo.settings,
+                        ...photo.tags
+                    ].join(" ").toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (sortBy === "newest") {
+                list.sort((a, b) => b.date.localeCompare(a.date));
+            } else if (sortBy === "title") {
+                list.sort((a, b) => a.title.localeCompare(b.title, "ar"));
+            } else {
+                list.sort((a, b) => a.featuredOrder - b.featuredOrder);
+            }
+
+            return list;
+        }
+
+        function updateCounters() {
+            document.getElementById("heroTotalFrames").textContent = String(photosData.length).padStart(2, "0");
+            const uniqueCats = new Set(photosData.map(p => p.category));
+            document.getElementById("heroActiveCategories").textContent = String(uniqueCats.size).padStart(2, "0");
+            document.getElementById("heroShowingCount").textContent = String(currentFilteredPhotos.length);
+            document.getElementById("heroFavCount").textContent = String(favorites.length);
+            document.getElementById("favBadgeCount").textContent = String(favorites.length);
+
+            let activeCount = 0;
+            if (activeCategory !== "all") activeCount++;
+            if (searchQuery.trim() !== "") activeCount++;
+            if (orientationFilter !== "all") activeCount++;
+            if (onlyFavorites) activeCount++;
+
+            const badgeWrap = document.getElementById("activeFilterBadgeWrap");
+            const countEl = document.getElementById("activeFilterCount");
+            if (activeCount > 0) {
+                badgeWrap.classList.remove("hidden");
+                badgeWrap.classList.add("flex");
+                countEl.textContent = String(activeCount);
+            } else {
+                badgeWrap.classList.add("hidden");
+                badgeWrap.classList.remove("flex");
+            }
+        }
+
+        function renderGallery() {
+            currentFilteredPhotos = getFilteredAndSortedPhotos();
+            const grid = document.getElementById("galleryGrid");
+            const emptyBox = document.getElementById("emptyStateBox");
+
+            updateCounters();
+
+            if (currentFilteredPhotos.length === 0) {
+                grid.innerHTML = "";
+                emptyBox.classList.remove("hidden");
+                return;
+            }
+
+            emptyBox.classList.add("hidden");
+            grid.innerHTML = currentFilteredPhotos.map((photo, idx) => {
+                const isFav = favorites.includes(photo.id);
+                return `
+                    <article class="gallery-card ${photo.spanClass} group rounded-3xl bg-creamCard dark:bg-darkEditorialCard p-3.5 sm:p-4 border border-inkLight/10 dark:border-white/10 shadow-editorial hover:shadow-editorial-hover dark:hover:shadow-dark-editorial flex flex-col">
+                        <!-- حاوية الصورة مع تأثيرات Hover وإطار الزوايا -->
+                        <div onclick="openLightbox(${idx})" class="${photo.aspectClass} w-full rounded-2xl overflow-hidden bg-inkLight/5 dark:bg-black/30 relative cursor-pointer">
+                            <img src="${photo.image}"
+                                 onerror="this.onerror=null; this.src='${fallbackPhotoSvg(photo.title)}';"
+                                 alt="${photo.title}"
+                                 loading="lazy"
+                                 class="photo-img w-full h-full object-cover">
+
+                            <!-- طبقة تدرج وإطار زوايا عند التحويم -->
+                            <div class="corner-frame pointer-events-none absolute inset-4 rounded-xl border border-white/60 opacity-0"></div>
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-65 group-hover:opacity-85 transition-opacity"></div>
+
+                            <!-- شارة التصنيف العلوية -->
+                            <div class="absolute top-3 right-3 flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-creamCard/92 dark:bg-darkEditorialCard/92 text-inkLight dark:text-inkDark text-[11px] font-extrabold backdrop-blur-xs shadow-2xs">
+                                    ${photo.categoryLabel}
+                                </span>
+                            </div>
+
+                            <!-- أزرار المعاينة الكبيرة والمفضلة عند التحويم -->
+                            <div class="hover-actions opacity-0 translate-y-2 absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <button type="button" onclick="event.stopPropagation(); openLightbox(${idx})"
+                                        class="px-3.5 py-2 rounded-xl bg-creamCard/95 hover:bg-terracotta text-inkLight hover:text-white text-xs font-extrabold shadow-md transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>معاينة كبيرة</span>
+                                </button>
+
+                                <button type="button" onclick="event.stopPropagation(); toggleFavorite('${photo.id}')"
+                                        aria-label="حفظ في المفضلة"
+                                        class="w-9 h-9 rounded-xl ${isFav ? 'bg-terracotta text-white' : 'bg-creamCard/95 text-inkLight hover:text-terracotta'} flex items-center justify-center shadow-md transition-colors">
+                                    <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- العنوان والوصف التحريري وبيانات أسفل البطاقة -->
+                        <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h2 onclick="openLightbox(${idx})" class="text-lg sm:text-xl font-black text-inkLight dark:text-inkDark group-hover:text-terracotta dark:group-hover:text-terracottaLight transition-colors cursor-pointer">
+                                        ${photo.title}
+                                    </h2>
+                                    <button type="button" onclick="toggleFavorite('${photo.id}')" aria-label="المفضلة"
+                                            class="text-mutedLight dark:text-mutedDark hover:text-terracotta transition-colors pt-1 shrink-0">
+                                        <i class="${isFav ? 'fa-solid text-terracotta dark:text-terracottaLight' : 'fa-regular'} fa-heart"></i>
+                                    </button>
+                                </div>
+                                <p class="text-xs sm:text-sm text-mutedLight dark:text-mutedDark leading-relaxed mt-1 line-clamp-2">
+                                    ${photo.desc}
+                                </p>
+                            </div>
+
+                            <div class="pt-2.5 border-t border-inkLight/8 dark:border-white/8 flex items-center justify-between text-[11px] font-bold text-mutedLight dark:text-mutedDark">
+                                <span><i class="fa-solid fa-location-dot text-terracotta dark:text-terracottaLight ml-1"></i>${photo.location}</span>
+                                <span dir="ltr">${photo.camera}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ==================== Lightbox Modal ====================
+        function openLightbox(index) {
+            if (!currentFilteredPhotos.length) return;
+            lightboxIndex = (index + currentFilteredPhotos.length) % currentFilteredPhotos.length;
+            isZoomed = false;
+
+            const photo = currentFilteredPhotos[lightboxIndex];
+            const imgEl = document.getElementById("lbImage");
+            imgEl.src = photo.image;
+            imgEl.onerror = function () {
+                this.onerror = null;
+                this.src = fallbackPhotoSvg(photo.title);
+            };
+            imgEl.alt = photo.title;
+            imgEl.classList.remove("scale-150", "cursor-zoom-out");
+            imgEl.classList.add("cursor-zoom-in");
+
+            document.getElementById("lbZoomLabel").textContent = "تكبير";
+            document.getElementById("lbZoomIcon").className = "fa-solid fa-magnifying-glass-plus";
+
+            document.getElementById("lbCounter").textContent = `${lightboxIndex + 1} / ${currentFilteredPhotos.length}`;
+            document.getElementById("lbCategoryBadge").textContent = photo.categoryLabel;
+            document.getElementById("lbTitle").textContent = photo.title;
+            document.getElementById("lbDesc").textContent = photo.desc;
+            document.getElementById("lbLocation").textContent = photo.location;
+            document.getElementById("lbCamera").textContent = photo.camera;
+            document.getElementById("lbLens").textContent = photo.lens;
+            document.getElementById("lbSettings").textContent = photo.settings;
+            document.getElementById("lbDate").textContent = photo.date;
+
+            document.getElementById("lbTags").innerHTML = photo.tags.map(t =>
+                `<span class="px-2.5 py-1 rounded-lg bg-creamBg dark:bg-darkEditorialBg border border-inkLight/10 dark:border-white/10 text-[11px] font-bold text-mutedLight dark:text-mutedDark">#${t}</span>`
+            ).join("");
+
+            syncLightboxFavoriteBtn();
+
+            const modal = document.getElementById("lightboxModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById("lightboxModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            isZoomed = false;
+        }
+
+        function syncLightboxFavoriteBtn() {
+            const photo = currentFilteredPhotos[lightboxIndex];
+            if (!photo) return;
+            const isFav = favorites.includes(photo.id);
+            const icon = document.getElementById("lbFavIcon");
+            icon.className = isFav ? "fa-solid fa-heart text-base text-terracotta dark:text-terracottaLight" : "fa-regular fa-heart text-base";
+        }
+
+        function toggleLightboxZoom() {
+            isZoomed = !isZoomed;
+            const imgEl = document.getElementById("lbImage");
+            if (isZoomed) {
+                imgEl.classList.remove("cursor-zoom-in");
+                imgEl.classList.add("scale-150", "cursor-zoom-out");
+                document.getElementById("lbZoomLabel").textContent = "تصغير";
+                document.getElementById("lbZoomIcon").className = "fa-solid fa-magnifying-glass-minus";
+            } else {
+                imgEl.classList.remove("scale-150", "cursor-zoom-out");
+                imgEl.classList.add("cursor-zoom-in");
+                document.getElementById("lbZoomLabel").textContent = "تكبير";
+                document.getElementById("lbZoomIcon").className = "fa-solid fa-magnifying-glass-plus";
+            }
+        }
+
+        // تبديل الوضع الليلي والنهاري
+        function applyTheme(isDark) {
+            document.documentElement.classList.toggle("dark", isDark);
+            localStorage.setItem("studio_folio_theme_v1", isDark ? "dark" : "light");
+            document.getElementById("themeIcon").className = isDark
+                ? "fa-solid fa-sun text-terracottaLight"
+                : "fa-solid fa-moon text-terracotta";
+            document.getElementById("themeLabel").textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+        }
+
+        function resetAllFilters() {
+            searchQuery = "";
+            activeCategory = "all";
+            sortBy = "featured";
+            orientationFilter = "all";
+            onlyFavorites = false;
+
+            document.getElementById("gallerySearchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            document.getElementById("sortSelect").value = "featured";
+            document.getElementById("orientationSelect").value = "all";
+
+            const favBtn = document.getElementById("favoritesFilterBtn");
+            favBtn.className = "px-4 py-2.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-xs sm:text-sm font-extrabold text-inkLight dark:text-inkDark hover:border-terracotta transition-all flex items-center gap-2";
+
+            filterByCategory("all");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("studio_folio_theme_v1") === "dark";
+            applyTheme(savedTheme);
+            renderGallery();
+
+            // زر الوضع الليلي / النهاري
+            document.getElementById("themeToggleBtn").addEventListener("click", () => {
+                const currentlyDark = document.documentElement.classList.contains("dark");
+                applyTheme(!currentlyDark);
+            });
+
+            // قائمة الجوال
+            const mobileDrawer = document.getElementById("mobileDrawer");
+            const mobileIcon = document.getElementById("mobileMenuIcon");
+            document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+                const isOpen = !mobileDrawer.classList.contains("hidden");
+                mobileDrawer.classList.toggle("hidden", isOpen);
+                mobileIcon.className = isOpen ? "fa-solid fa-bars text-base" : "fa-solid fa-xmark text-base";
+            });
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileDrawer.classList.add("hidden");
+                    mobileIcon.className = "fa-solid fa-bars text-base";
+                });
+            });
+
+            // البحث الفوري
+            const searchInput = document.getElementById("gallerySearchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                clearBtn.classList.toggle("hidden", searchQuery.trim() === "");
+                renderGallery();
+            });
+            clearBtn.addEventListener("click", () => {
+                searchQuery = "";
+                searchInput.value = "";
+                clearBtn.classList.add("hidden");
+                renderGallery();
+            });
+
+            // تبويبات التصنيفات
+            document.querySelectorAll(".cat-tab").forEach(btn => {
+                btn.addEventListener("click", () => filterByCategory(btn.dataset.cat));
+            });
+
+            // الترتيب والاتجاه
+            document.getElementById("sortSelect").addEventListener("change", (e) => {
+                sortBy = e.target.value;
+                renderGallery();
+            });
+            document.getElementById("orientationSelect").addEventListener("change", (e) => {
+                orientationFilter = e.target.value;
+                renderGallery();
+            });
+
+            // فلتر المفضلة
+            const favFilterBtn = document.getElementById("favoritesFilterBtn");
+            favFilterBtn.addEventListener("click", () => {
+                onlyFavorites = !onlyFavorites;
+                if (onlyFavorites) {
+                    favFilterBtn.className = "px-4 py-2.5 rounded-xl bg-terracotta text-white border border-terracotta text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 shadow-xs";
+                } else {
+                    favFilterBtn.className = "px-4 py-2.5 rounded-xl bg-creamCard dark:bg-darkEditorialCard border border-inkLight/12 dark:border-white/12 text-xs sm:text-sm font-extrabold text-inkLight dark:text-inkDark hover:border-terracotta transition-all flex items-center gap-2";
+                }
+                renderGallery();
+            });
+
+            // إعادة ضبط الفلاتر
+            document.getElementById("resetAllFiltersBtn").addEventListener("click", resetAllFilters);
+            document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+            // أحداث نافذة Lightbox
+            document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+            document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
+            document.getElementById("lbPrevBtn").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+            document.getElementById("lbNextBtn").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+            document.getElementById("lbZoomBtn").addEventListener("click", toggleLightboxZoom);
+            document.getElementById("lbImage").addEventListener("click", toggleLightboxZoom);
+            document.getElementById("lbFavBtn").addEventListener("click", () => {
+                const photo = currentFilteredPhotos[lightboxIndex];
+                if (photo) toggleFavorite(photo.id);
+            });
+
+            document.addEventListener("keydown", (e) => {
+                const isOpen = document.getElementById("lightboxModal").classList.contains("flex");
+                if (!isOpen) return;
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowLeft") openLightbox(lightboxIndex + 1);
+                if (e.key === "ArrowRight") openLightbox(lightboxIndex - 1);
+            });
+        });
+    </script>
+</body>
+</html>
